@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy 18th Birthday, Sehaa! 💗</title>
+<meta name="theme-color" content="#fff0f7">
+<meta property="og:title" content="Sehaa, this is for you 💗">
+<meta property="og:description" content="A little surprise for your 18th birthday 🎂">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -119,11 +122,24 @@ footer{text-align:center;padding:35px 15px 55px;font-size:1.05rem}
 .cake-top{position:absolute;bottom:124px;left:10%;width:80%;height:22px;border-radius:50%;background:#fff5fb;border:4px solid #fff;z-index:2}
 .cake-plate{position:absolute;bottom:15px;left:4%;width:92%;height:20px;border-radius:50%;background:#d9c6ed;box-shadow:0 5px 0 #c5a8df}
 .candles{position:absolute;z-index:4;bottom:144px;left:9%;width:82%;display:flex;justify-content:space-around;flex-wrap:wrap;gap:4px 1px}
-.candle{position:relative;width:9px;height:42px;border-radius:5px 5px 2px 2px;background:repeating-linear-gradient(135deg,#fff 0 5px,#b98be8 5px 10px);border:1px solid #fff;cursor:pointer;transition:.25s;touch-action:manipulation}
+.candle{position:relative;width:11px;height:46px;border-radius:5px 5px 2px 2px;background:repeating-linear-gradient(135deg,#fff 0 5px,#b98be8 5px 10px);border:1px solid #fff;cursor:pointer;transition:.25s;touch-action:manipulation}
 .candle:before{content:"";position:absolute;width:12px;height:17px;left:-3px;top:-19px;border-radius:60% 40% 60% 40%;background:radial-gradient(ellipse at 50% 70%,#fff7a8 0 20%,#ffb54d 45%,#ff83a9 75%);filter:drop-shadow(0 0 5px #ffc36b);animation:flicker .7s infinite alternate}
 .candle.out:before{display:none}.candle.out{opacity:.45}
 @keyframes flicker{to{transform:rotate(8deg) scale(.88)}}
-@media(max-width:520px){section{padding:48px 14px}.card{border-radius:26px}p{font-size:1.08rem}.scroll{font-size:.85rem}.candles{gap:3px 0}.candle{width:8px;height:36px}.music-btn{top:12px;right:12px;padding:7px 13px;font-size:.85rem}}
+@media(max-width:520px){section{padding:48px 14px}.card{border-radius:26px}p{font-size:1.08rem}.scroll{font-size:.85rem}.candles{gap:3px 0}.candle{width:10px;height:40px}.music-btn{top:12px;right:12px;padding:7px 13px;font-size:.85rem}}
+
+/* Heartfelt animations */
+.hearts-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.float-heart{position:absolute;bottom:-40px;opacity:0;animation:riseHeart linear forwards}
+@keyframes riseHeart{0%{transform:translateY(0) translateX(0) scale(.6);opacity:0}12%{opacity:.75}100%{transform:translateY(-112vh) translateX(var(--dx,20px)) scale(1.1);opacity:0}}
+.card:not(.in)>*{opacity:0}
+.card.in>*{animation:riseIn .9s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*.14s)}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.heart{display:inline-block;animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.28)}28%{transform:scale(1)}42%{transform:scale(1.18)}70%{transform:scale(1)}}
+.sparkle{position:fixed;pointer-events:none;z-index:260;font-size:18px;animation:sparkle 1s ease-out forwards}
+@keyframes sparkle{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.4)}}
+@media(prefers-reduced-motion:reduce){.float-heart,.heart,.blob{animation:none}.card.in>*{animation:none}}
 </style>
 </head>
 <body class="locked">
@@ -132,7 +148,7 @@ footer{text-align:center;padding:35px 15px 55px;font-size:1.05rem}
  <div class="intro-box">
   <div class="intro-badge">✨ A LITTLE SURPRISE FOR YOU ✨</div>
   <h2 class="intro-name">Sehaa 💗</h2>
-  <p class="intro-sub">Little surprise for you</p>
+  <p class="intro-sub">Someone made something just for you 💌</p>
   <button class="see-btn" id="seeBtn">See ✨</button>
  </div>
 </div>
@@ -140,6 +156,7 @@ footer{text-align:center;padding:35px 15px 55px;font-size:1.05rem}
 <!-- Main Website -->
 <div class="site-shell" id="siteShell">
  <button class="music-btn" id="musicBtn" aria-label="Toggle soft birthday music">🎵 Play Music</button>
+ <div class="hearts-layer" id="heartsLayer"></div>
  <div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
  <div class="confetti-layer" id="confettiLayer"></div>
  <header>
@@ -184,15 +201,13 @@ footer{text-align:center;padding:35px 15px 55px;font-size:1.05rem}
   </div>
  </section>
 
- <section>
+ <section id="promises">
   <div class="card">
-   <div class="eyebrow">One last thing 💌</div>
-   <h2>Happy 18th Birthday, Sehaa!</h2>
-   <p>You're not just a friend to me — you're my very, very best friend. I'm so lucky to have you in my life, and I hope our friendship keeps collecting beautiful memories for years and years.</p>
-   <p>I hope you always remember that your Deshitha is cheering for you, believing in you, and wishing the very best for you.</p>
-   <p><strong>Stay happy, keep shining, future doctor, and never stop dreaming.</strong></p>
-   <p style="font-family:'Fredoka',sans-serif;font-size:1.45rem;color:#e77eae">With love and friendship,<br>Your best friend, Deshitha <span class="heart">♥</span></p>
-   <button class="primary" id="againBtn">More birthday confetti! 🎊</button>
+   <div class="eyebrow">My little promises 🤍</div>
+   <h2>Whatever happens, I'm here</h2>
+   <p>On the heavy study days, I'll be cheering for you. On the happy days, I'll be celebrating louder than anyone.</p>
+   <p>And one day, when you finally wear that white coat, I'll be the proudest friend in the room. 🩺✨</p>
+   <div class="bubble">Cheering for you 📣</div><div class="bubble">Proud of you 🥹</div><div class="bubble">Always your friend 💗</div>
   </div>
  </section>
 
@@ -210,6 +225,18 @@ footer{text-align:center;padding:35px 15px 55px;font-size:1.05rem}
    <div class="hidden-message" id="cakeWish"><h2>Make a wish! 🌟</h2><p>This 18th year brings you 18 times more reasons to smile, dream, explore, and shine. Happy 18th Birthday, Sehaa! 💗</p></div>
    <button class="primary" id="blowBtn">Blow out the candles 💨</button><br>
    <button class="secondary" id="relightBtn" style="display:none">Light candles again 🕯️</button>
+  </div>
+ </section>
+
+ <section>
+  <div class="card">
+   <div class="eyebrow">One last thing 💌</div>
+   <h2>Happy 18th Birthday, Sehaa!</h2>
+   <p>You're not just a friend to me — you're my very, very best friend. I'm so lucky to have you in my life, and I hope our friendship keeps collecting beautiful memories for years and years.</p>
+   <p>I hope you always remember that your Deshitha is cheering for you, believing in you, and wishing the very best for you.</p>
+   <p><strong>Stay happy, keep shining, future doctor, and never stop dreaming.</strong></p>
+   <p style="font-family:'Fredoka',sans-serif;font-size:1.45rem;color:#e77eae">With love and friendship,<br>Your best friend, Deshitha <span class="heart">♥</span></p>
+   <button class="primary" id="againBtn">More birthday confetti! 🎊</button>
   </div>
  </section>
 
@@ -350,6 +377,44 @@ relightBtn.addEventListener('click',()=>{
  document.getElementById('cakeHint').textContent='Tap the candles to blow them out ✨';
  blowBtn.textContent='Blow out the candles 💨';
  relightBtn.style.display='none';
+});
+
+// Scroll reveal: each card's contents rise in one by one
+const io=new IntersectionObserver((entries)=>{
+ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.card').forEach(card=>{
+ [...card.children].forEach((ch,i)=>ch.style.setProperty('--i',i));
+ io.observe(card);
+});
+
+// Floating hearts
+const heartsLayer=document.getElementById('heartsLayer');
+const heartEmojis=['💗','💖','💕','🌸','✨'];
+function spawnHeart(){
+ if(document.hidden) return;
+ const h=document.createElement('span');
+ h.className='float-heart';
+ h.textContent=heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+ h.style.left=(Math.random()*92)+'vw';
+ h.style.fontSize=(14+Math.random()*16)+'px';
+ h.style.setProperty('--dx',((Math.random()*80)-40)+'px');
+ h.style.animationDuration=(7+Math.random()*6)+'s';
+ heartsLayer.appendChild(h);
+ setTimeout(()=>h.remove(),14000);
+}
+setInterval(spawnHeart,900);
+
+// Sparkles where you tap
+document.addEventListener('pointerdown',e=>{
+ for(let i=0;i<6;i++){
+  const sp=document.createElement('span');
+  sp.className='sparkle';sp.textContent=['✨','💗','🌸'][i%3];
+  sp.style.left=e.clientX+'px';sp.style.top=e.clientY+'px';
+  sp.style.setProperty('--sx',((Math.random()*90)-45)+'px');
+  sp.style.setProperty('--sy',(-20-Math.random()*60)+'px');
+  document.body.appendChild(sp);setTimeout(()=>sp.remove(),1000);
+ }
 });
 </script>
 </body>
